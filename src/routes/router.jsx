@@ -1,10 +1,18 @@
 import { createBrowserRouter } from "react-router";
 import Root from "../pages/Root";
+import Home from "../pages/Home";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element:<Root></Root>,
+    children:[
+      {
+        index:true,
+        path:"/",
+        element:<Home></Home>
+      }
+    ]
   },
   {
     path: "/auth",

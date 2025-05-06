@@ -1,0 +1,87 @@
+[
+    {
+      "id": 1,
+      "name": "Smart Home Box",
+      "thumbnail": "https://example.com/images/smart-home-box-thumbnail.jpg",
+      "banner": "https://example.com/images/smart-home-box-banner.jpg",
+      "frequency": "Yearly",
+      "price": 199.99,
+      "description": "Transform your home into a smart home with curated smart devices, home automation products, and IoT gadgets.",
+      "tech_category": "Smart Home",
+      "features": ["Smart Home Devices", "Home Automation Tools", "Cutting-edge IoT Gadgets"],
+      "subscription_benefits": ["Discount on Future Smart Home Purchases", "Exclusive Smart Home Tutorials", "Early Access to Product Releases"],
+      "ratings": 4.8,
+      "number_of_reviews": 315
+    },
+    {
+      "id": 2,
+      "name": "Wellness Essentials Box",
+      "thumbnail": "https://example.com/images/wellness-box-thumbnail.jpg",
+      "banner": "https://example.com/images/wellness-box-banner.jpg",
+      "frequency": "Monthly",
+      "price": 49.99,
+      "description": "Boost your mind and body with premium wellness products delivered monthly.",
+      "tech_category": "Health & Wellness",
+      "features": ["Herbal Supplements", "Essential Oils", "Mindfulness Tools"],
+      "subscription_benefits": ["Free Health Consultation", "Members-only Discounts", "Wellness Guides"],
+      "ratings": 4.6,
+      "number_of_reviews": 210
+    },
+    {
+      "id": 3,
+      "name": "Gamer Gear Box",
+      "thumbnail": "https://example.com/images/gamer-box-thumbnail.jpg",
+      "banner": "https://example.com/images/gamer-box-banner.jpg",
+      "frequency": "Quarterly",
+      "price": 89.99,
+      "description": "Level up with exclusive gamer gear, accessories, and collectibles.",
+      "tech_category": "Gaming",
+      "features": ["Game-Themed Apparel", "Gaming Accessories", "Exclusive Collectibles"],
+      "subscription_benefits": ["Beta Access Codes", "Exclusive Merch", "Game Discounts"],
+      "ratings": 4.7,
+      "number_of_reviews": 400
+    },
+    {
+      "id": 4,
+      "name": "Eco Lifestyle Box",
+      "thumbnail": "https://example.com/images/eco-box-thumbnail.jpg",
+      "banner": "https://example.com/images/eco-box-banner.jpg",
+      "frequency": "Monthly",
+      "price": 39.99,
+      "description": "Live green with sustainable products for an eco-friendly lifestyle.",
+      "tech_category": "Sustainability",
+      "features": ["Reusable Goods", "Eco-cleaning Supplies", "Plant-Based Products"],
+      "subscription_benefits": ["Eco Living Tips", "Carbon Offset Support", "Green Rewards"],
+      "ratings": 4.5,
+      "number_of_reviews": 185
+    },
+    {
+      "id": 5,
+      "name": "Tech Explorer Box",
+      "thumbnail": "https://example.com/images/tech-box-thumbnail.jpg",
+      "banner": "https://example.com/images/tech-box-banner.jpg",
+      "frequency": "Monthly",
+      "price": 59.99,
+      "description": "Discover the latest gadgets and innovative tech every month.",
+      "tech_category": "Technology",
+      "features": ["Mini Gadgets", "Emerging Tech Tools", "DIY Kits"],
+      "subscription_benefits": ["Gadget Testing Opportunities", "Tech Webinars", "Early Adopter Rewards"],
+      "ratings": 4.9,
+      "number_of_reviews": 278
+    },
+    {
+      "id": 6,
+      "name": "Pet Lover Box",
+      "thumbnail": "https://example.com/images/pet-box-thumbnail.jpg",
+      "banner": "https://example.com/images/pet-box-banner.jpg",
+      "frequency": "Monthly",
+      "price": 34.99,
+      "description": "Surprise your furry friend with treats, toys, and wellness products.",
+      "tech_category": "Pets",
+      "features": ["Pet Treats", "Durable Toys", "Pet Care Products"],
+      "subscription_benefits": ["Vet Q&A Access", "Pet Wellness Tips", "Loyalty Rewards"],
+      "ratings": 4.7,
+      "number_of_reviews": 320
+    }
+  ]
+  
