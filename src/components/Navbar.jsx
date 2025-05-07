@@ -1,6 +1,7 @@
 import React from "react";
 import logo from "../assets/logo.png";
 import { NavLink } from "react-router";
+import { Link } from "react-scroll";
 const Navbar = () => {
   const links = (
     <>
@@ -10,9 +11,12 @@ const Navbar = () => {
       <NavLink to="/profile">
         <li>Profile</li>
       </NavLink>
-      <NavLink to="/services">
+      <Link to="services" smooth={true} duration={500}>
         <li>Services</li>
-      </NavLink>
+      </Link>
+      <Link to="packages" smooth={true} duration={500}>
+        <li>Packages</li>
+      </Link>
       <NavLink to="/contacts">
         <li>Contact</li>
       </NavLink>
@@ -20,7 +24,7 @@ const Navbar = () => {
     </>
   );
   return (
-    <div className="navbar fixed w-11/12 z-50 bg-base-100 shadow-sm">
+    <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -42,7 +46,7 @@ const Navbar = () => {
           </div>
           <ul
             tabIndex={0}
-            className="font-semibold menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            className="font-semibold menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow cursor-pointer"
           >
             {links}
           </ul>
@@ -54,7 +58,7 @@ const Navbar = () => {
         </a>
       </div>
       <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1 gap-4">{links}</ul>
+        <ul className="menu menu-horizontal px-1 gap-4 cursor-pointer">{links}</ul>
       </div>
       <div className="navbar-end flex gap-3">
         <div className="avatar">
@@ -63,8 +67,10 @@ const Navbar = () => {
           </div>
         </div>
         <div className="flex gap-3">
-        <button className="btn bg-cyan-500 text-white">Login</button>
+        <NavLink to='/login'><button className="btn bg-cyan-500 text-white">Login</button></NavLink>
+        <NavLink to='/register'>
         <button className="btn btn-neutral">Registration</button>
+        </NavLink>
         </div>
       </div>
     </div>

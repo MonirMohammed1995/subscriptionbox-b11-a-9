@@ -6,7 +6,7 @@ import slider4 from '../assets/slider4.jpg'
 
 const Slider = () => {
   return (
-    <div className="carousel w-full h-96 mt-16">
+    <div className="carousel w-full h-96">
       {/* Slide 1 */}
       <div id="slide1" className="carousel-item relative w-full">
         <img src={slider1} className="w-full object-cover" />

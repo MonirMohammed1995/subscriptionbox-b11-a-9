@@ -1,6 +1,9 @@
 import { createBrowserRouter } from "react-router";
 import Root from "../pages/Root";
 import Home from "../pages/Home";
+import SubscriptionDetails from "../pages/SubscriptionDetails";
+import Login from "../pages/Login";
+import Register from "../pages/Register";
 
 const router = createBrowserRouter([
   {
@@ -12,6 +15,18 @@ const router = createBrowserRouter([
         path:"/",
         element:<Home></Home>
       },
+      {
+        path:'/subscriptionDetails/:id',
+        element:<SubscriptionDetails></SubscriptionDetails>
+      },
+      {
+        path:'/login',
+        element:<Login></Login>
+      },
+      {
+        path:'/register',
+        element:<Register></Register>
+      }
     ]
   },
   {

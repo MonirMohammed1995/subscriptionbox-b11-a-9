@@ -55,7 +55,7 @@ const services = [
 
 const Services = () => {
   return (
-    <div id='service' className="px-4 py-10 sm:px-6 lg:px-20 bg-gray-50 min-h-screen">
+    <div id='services' className="px-4 py-10 sm:px-6 lg:px-20 bg-gray-50 min-h-screen">
       <h2 className="text-3xl sm:text-4xl text-center mb-12 font-bold bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
         Our Main Services
       </h2>

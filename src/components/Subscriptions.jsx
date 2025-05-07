@@ -55,7 +55,7 @@ const Subscriptions = () => {
                     Reviews: <span className="font-semibold flex gap-1 items-center"><FaRegEye />{box.number_of_reviews}</span>
                   </p>
                 </div>
-                <NavLink to={`/subscription/${box.id}`}>
+                <NavLink to={`/subscriptionDetails/${box.id}`}>
                   <button className="w-full bg-blue-500 text-white py-2 rounded-4xl cursor-pointer font-medium hover:bg-blue-700 transition">
                     View More
                   </button>
