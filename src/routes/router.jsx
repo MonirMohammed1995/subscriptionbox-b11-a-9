@@ -11,7 +11,7 @@ const router = createBrowserRouter([
         index:true,
         path:"/",
         element:<Home></Home>
-      }
+      },
     ]
   },
   {
