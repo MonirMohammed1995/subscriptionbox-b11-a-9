@@ -41,13 +41,13 @@ const SubscriptionDetails = () => {
           <img
             src={subscription.banner}
             alt={subscription.name}
-            className="rounded-lg h-screen object-cover shadow-md"
+            className="rounded-lg object-cover shadow-md"
           />
         </div>
 
         {/* Right: Content */}
-        <div className="space-y-4">
-          <h2 className="text-3xl font-bold text-blue-400">{subscription.name}</h2>
+        <div className="space-y-8">
+          <h2 className="text-3xl font-bold text-cyan-400">{subscription.name}</h2>
           <p className="text-gray-700">{subscription.description}</p>
           <p>
             <strong>Category:</strong> {subscription.tech_category}

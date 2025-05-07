@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   FaCode,
   FaPaintBrush,
@@ -54,13 +54,18 @@ const services = [
 ];
 
 const Services = () => {
+  const [showAll, setShowAll] = useState(false);
+
+  const displayedServices = showAll ? services : services.slice(0, 3);
+
   return (
-    <div id='services' className="px-4 py-10 sm:px-6 lg:px-20 bg-gray-50 min-h-screen">
+    <div data-aos="zoom-in" id='services' className="px-4 py-10 sm:px-6 lg:px-20 bg-gray-50 min-h-screen">
       <h2 className="text-3xl sm:text-4xl text-center mb-12 font-bold bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
         Our Main Services
       </h2>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-        {services.map((service, index) => (
+        {displayedServices.map((service, index) => (
           <div
             key={index}
             className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition duration-300 text-center"
@@ -70,6 +75,15 @@ const Services = () => {
             <p className="text-gray-600 text-sm">{service.description}</p>
           </div>
         ))}
+      </div>
+
+      <div className="flex justify-center mt-8">
+        <button
+          onClick={() => setShowAll(!showAll)}
+          className="px-6 py-2 text-white bg-blue-600 hover:bg-blue-700 rounded-full transition"
+        >
+          {showAll ? 'Show Less' : 'Show All'}
+        </button>
       </div>
     </div>
   );

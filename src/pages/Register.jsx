@@ -1,7 +1,50 @@
-import React from "react";
+import React, { useState } from "react";
 import { FaFacebookF, FaGoogle } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 const Register = () => {
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+
+  const handleRegister = (e) => {
+    e.preventDefault();
+    setError("");
+
+    const form = e.target;
+    const name = form.name.value;
+    const email = form.email.value;
+    const photoURL = form.photoURL.value;
+    const password = form.password.value;
+
+    // Password validation
+    const hasUpper = /[A-Z]/.test(password);
+    const hasLower = /[a-z]/.test(password);
+
+    if (password.length < 6) {
+      return setError("Password must be at least 6 characters long.");
+    }
+    if (!hasUpper || !hasLower) {
+      return setError("Password must include both uppercase and lowercase letters.");
+    }
+
+    // TODO: Use Firebase Auth createUserWithEmailAndPassword here
+    // Example:
+    // createUserWithEmailAndPassword(auth, email, password)
+    //   .then(result => {
+    //     updateProfile(result.user, { displayName: name, photoURL });
+    //     navigate('/');
+    //   })
+    //   .catch(err => setError(err.message));
+
+    console.log({ name, email, photoURL, password });
+    navigate('/login'); // Simulate registration
+  };
+
+  const handleGoogleLogin = () => {
+    // TODO: Use Firebase Google Auth Provider
+    console.log("Google Login Triggered");
+  };
+
   return (
     <div className="min-h-screen flex flex-col md:flex-row items-center justify-center bg-gradient-to-br from-white to-gray-100">
       {/* Left: Registration Form */}
@@ -9,7 +52,10 @@ const Register = () => {
         <h2 className="text-3xl font-bold text-gray-800 mb-6">Create Your Account</h2>
 
         <div className="flex gap-4 mb-6">
-          <button className="flex items-center justify-center gap-2 w-full bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition">
+          <button
+            onClick={handleGoogleLogin}
+            className="flex items-center justify-center gap-2 w-full bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition"
+          >
             <FaGoogle />
             Sign up with Google
           </button>
@@ -24,22 +70,37 @@ const Register = () => {
           <span className="relative bg-white px-4 text-gray-500 text-sm">Or register with email</span>
         </div>
 
-        <form className="space-y-4">
+        <form onSubmit={handleRegister} className="space-y-4">
           <input
             type="text"
+            name="name"
             placeholder="Full Name"
+            required
             className="w-full border border-gray-300 p-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
           <input
             type="email"
+            name="email"
             placeholder="Email"
+            required
+            className="w-full border border-gray-300 p-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+          <input
+            type="text"
+            name="photoURL"
+            placeholder="Photo URL"
             className="w-full border border-gray-300 p-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
           <input
             type="password"
+            name="password"
             placeholder="Password"
+            required
             className="w-full border border-gray-300 p-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
+
+          {error && <p className="text-red-600 text-sm">{error}</p>}
+
           <button
             type="submit"
             className="w-full bg-blue-500 text-white font-semibold py-3 rounded hover:bg-blue-600 transition"
@@ -49,7 +110,10 @@ const Register = () => {
         </form>
 
         <p className="text-sm text-center text-gray-500 mt-6">
-          Already have an account? <a href="/login" className="text-blue-500 hover:underline">Login</a>
+          Already have an account?{" "}
+          <a href="/login" className="text-blue-500 hover:underline">
+            Login
+          </a>
         </p>
       </div>
 

@@ -57,7 +57,7 @@ const SubscriptionPackages = () => {
   };
 
   return (
-    <div id="packages" className="bg-gradient-to-b from-white to-gray-100 py-16 px-4 md:px-10 lg:px-20">
+    <div data-aos="zoom-out" id="packages" className="bg-gradient-to-b from-white to-gray-100 py-16 px-4 md:px-10 lg:px-20">
       <div className="text-center mb-14">
         <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Flexible Plans for Every Need</h2>
         <p className="text-gray-500 text-lg">Choose a plan that works best for you or your team.</p>

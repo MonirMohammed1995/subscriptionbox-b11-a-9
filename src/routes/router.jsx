@@ -4,6 +4,7 @@ import Home from "../pages/Home";
 import SubscriptionDetails from "../pages/SubscriptionDetails";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
+import Contact from "../pages/Contact";
 
 const router = createBrowserRouter([
   {
@@ -26,7 +27,11 @@ const router = createBrowserRouter([
       {
         path:'/register',
         element:<Register></Register>
-      }
+      },
+      {
+        path:'/contacts',
+        element:<Contact></Contact>
+      },
     ]
   },
   {

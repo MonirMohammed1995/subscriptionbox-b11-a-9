@@ -46,19 +46,19 @@ const Navbar = () => {
           </div>
           <ul
             tabIndex={0}
-            className="font-semibold menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow cursor-pointer"
+            className="font-semibold text-base menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow cursor-pointer"
           >
             {links}
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl flex justify-center items-center">
+        <a className="btn btn-ghost text-2xl flex justify-center items-center">
           <img className="w-10" src={logo} alt="" /> <div className="flex gap-0">
           <span className='text-cyan-400'>Subscription</span><span className='text-blue-500'>Tech</span>
           </div>
         </a>
       </div>
       <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1 gap-4 cursor-pointer">{links}</ul>
+        <ul className="text-base font-semibold text-cyan-500 menu menu-horizontal px-1 gap-4 cursor-pointer">{links}</ul>
       </div>
       <div className="navbar-end flex gap-3">
         <div className="avatar">

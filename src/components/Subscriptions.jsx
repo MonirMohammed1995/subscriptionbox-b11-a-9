@@ -20,7 +20,7 @@ const Subscriptions = () => {
   }, []);
 
   return (
-    <div className="px-4 py-12 sm:px-6 lg:px-20 bg-white min-h-screen">
+    <div data-aos="fade-left" className="px-4 py-12 sm:px-6 lg:px-20 bg-white min-h-screen">
       <h1 className="text-3xl font-bold text-center mb-10 bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
         Subscription Services
       </h1>
