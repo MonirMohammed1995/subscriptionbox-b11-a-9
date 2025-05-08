@@ -1,14 +1,15 @@
-import React from "react";
+import React, { use } from "react";
 import logo from "../assets/logo.png";
 import { NavLink } from "react-router";
 import { Link } from "react-scroll";
+import { AuthContext } from "../provider/AuthProvider";
 const Navbar = () => {
   const links = (
     <>
       <NavLink to="/">
         <li>Home</li>
       </NavLink>
-      <NavLink to="/profile">
+      <NavLink to="/auth/profile">
         <li>Profile</li>
       </NavLink>
       <Link to="services" smooth={true} duration={500}>
@@ -23,9 +24,19 @@ const Navbar = () => {
       
     </>
   );
+  const {user, logOut}=use(AuthContext);
+  const handleLogout=()=>{
+    console.log("User trying to log out");
+    logOut().then(() => {
+      alert("You Logged out Successfully")
+    }).catch((error) => {
+      console.log(error);
+    });
+  }
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
+        <div></div>
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
             <svg
@@ -62,13 +73,14 @@ const Navbar = () => {
       </div>
       <div className="navbar-end flex gap-3">
         <div className="avatar">
-          <div className="ring-primary ring-offset-base-100 w-10 rounded-full ring-2 ring-offset-2">
-            <img src="https://img.daisyui.com/images/profile/demo/spiderperson@192.webp" />
+          <div className=" ring-offset-base-100 w-10 rounded-full ring-2 ring-offset-2">
+            <h1>{user&&user.email}</h1> image
           </div>
         </div>
         <div className="flex gap-3">
-        <NavLink to='/login'><button className="btn bg-cyan-500 text-white">Login</button></NavLink>
-        <NavLink to='/register'>
+          {user ? (<button onClick={handleLogout} className="btn btn-error">Logout</button>) : (<NavLink to='/auth/login'><button className="btn bg-cyan-500 text-white">Login</button></NavLink>)}
+        
+        <NavLink to='/auth/register'>
         <button className="btn btn-neutral">Registration</button>
         </NavLink>
         </div>

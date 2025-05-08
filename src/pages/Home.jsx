@@ -7,10 +7,7 @@ import SubscriptionPackages from '../components/SubscriptionPackages';
 const Home = () => {
     return (
         <div>
-            <Slider></Slider>
-            <Services></Services>
-            <ServiceCard></ServiceCard>
-            <SubscriptionPackages></SubscriptionPackages>
+            
         </div>
     );
 };

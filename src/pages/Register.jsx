@@ -1,13 +1,19 @@
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 import { FaFacebookF, FaGoogle } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { AuthContext } from "../provider/AuthProvider";
+import { Helmet } from "react-helmet";
 
 const Register = () => {
+
+  const {createUser, setUser}=use(AuthContext)
+
   const [error, setError] = useState("");
-  const navigate = useNavigate();
+
 
   const handleRegister = (e) => {
     e.preventDefault();
+    console.log(e.target)
     setError("");
 
     const form = e.target;
@@ -37,7 +43,19 @@ const Register = () => {
     //   .catch(err => setError(err.message));
 
     console.log({ name, email, photoURL, password });
-    navigate('/login'); // Simulate registration
+    createUser(email,password)
+    .then(result=>{
+      const user=result.user;
+      // console.log(user);
+      setUser(user);
+    })
+    .catch((error) => {
+      const errorCode = error.code;
+      const errorMessage = error.message;
+      alert(errorMessage);
+      // ..
+    });
+     // Simulate registration
   };
 
   const handleGoogleLogin = () => {
@@ -46,6 +64,10 @@ const Register = () => {
   };
 
   return (
+    <>
+    <Helmet>
+      <title>Registration</title>
+    </Helmet>
     <div className="min-h-screen flex flex-col md:flex-row items-center justify-center bg-gradient-to-br from-white to-gray-100">
       {/* Left: Registration Form */}
       <div className="w-full md:w-1/2 p-8 md:p-16">
@@ -111,9 +133,9 @@ const Register = () => {
 
         <p className="text-sm text-center text-gray-500 mt-6">
           Already have an account?{" "}
-          <a href="/login" className="text-blue-500 hover:underline">
+          <Link to='/auth/login' className="text-blue-500 hover:underline"> 
             Login
-          </a>
+          </Link>
         </p>
       </div>
 
@@ -126,6 +148,7 @@ const Register = () => {
         />
       </div>
     </div>
+    </>
   );
 };
 

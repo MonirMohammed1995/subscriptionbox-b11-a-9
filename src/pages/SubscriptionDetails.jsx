@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Helmet } from "react-helmet";
 import { useParams } from "react-router-dom";
 import Swal from "sweetalert2"; // ✅ Import SweetAlert2
 
@@ -34,6 +35,10 @@ const SubscriptionDetails = () => {
   if (!subscription) return <p className="text-center mt-10">Subscription not found.</p>;
 
   return (
+    <>
+    <Helmet>
+    <title>Subscription Details</title>
+    </Helmet>
     <div className="max-w-6xl mx-auto py-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-white shadow-lg rounded-xl p-6">
         {/* Left: Image */}
@@ -84,6 +89,7 @@ const SubscriptionDetails = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 

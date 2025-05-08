@@ -1,10 +1,12 @@
 import { createBrowserRouter } from "react-router";
 import Root from "../pages/Root";
-import Home from "../pages/Home";
 import SubscriptionDetails from "../pages/SubscriptionDetails";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import Contact from "../pages/Contact";
+import HomeLayout from "../Layouts/HomeLayout";
+import AuthLayout from "../Layouts/AuthLayout";
+import Profile from "../pages/Profile";
 
 const router = createBrowserRouter([
   {
@@ -14,19 +16,11 @@ const router = createBrowserRouter([
       {
         index:true,
         path:"/",
-        element:<Home></Home>
+        element:<HomeLayout></HomeLayout>
       },
       {
         path:'/subscriptionDetails/:id',
         element:<SubscriptionDetails></SubscriptionDetails>
-      },
-      {
-        path:'/login',
-        element:<Login></Login>
-      },
-      {
-        path:'/register',
-        element:<Register></Register>
       },
       {
         path:'/contacts',
@@ -36,7 +30,21 @@ const router = createBrowserRouter([
   },
   {
     path: "/auth",
-    element: <h1>Authentication layout</h1>,
+    element: <AuthLayout></AuthLayout>,
+    children:[
+      {
+        path:'/auth/login',
+        element:<Login></Login>
+      },
+      {
+        path:'/auth/register',
+        element:<Register></Register>
+      },
+      {
+        path:'/auth/profile',
+        element:<Profile></Profile>
+      },
+    ]
   },
   {
     path: "/*",

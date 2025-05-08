@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import { Helmet } from 'react-helmet';
 
 const Root = () => {
     useEffect(() => {
@@ -16,11 +17,16 @@ const Root = () => {
     }, []);
 
     return (
+        <>
+        <Helmet>
+            <title>Home Page</title>
+        </Helmet>
         <div className='w-11/12 mx-auto'>
             <Navbar />
             <Outlet />
             <Footer />
         </div>
+        </>
     );
 };
 

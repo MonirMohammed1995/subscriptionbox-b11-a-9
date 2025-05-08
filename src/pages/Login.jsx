@@ -1,9 +1,15 @@
 import React from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { FaFacebookF } from 'react-icons/fa';
+import { Link } from 'react-router';
+import { Helmet } from 'react-helmet';
 
 const Login = () => {
   return (
+    <>
+    <Helmet>
+    <title>Login</title>
+    </Helmet>
     <div className="min-h-screen grid grid-cols-1 md:grid-cols-2 bg-gray-100">
       {/* Left: Image */}
       <div className="hidden md:block">
@@ -75,19 +81,20 @@ const Login = () => {
               type="submit"
               className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition duration-300"
             >
-              Sign In
+              Login
             </button>
           </form>
 
           <p className="mt-6 text-sm text-center text-gray-600">
             Don’t have an account?{" "}
-            <a href="#" className="text-blue-500 hover:underline font-medium">
-              Sign up
-            </a>
+            <Link to='/auth/register'><a href="#" className="text-neutral hover:underline font-medium">
+              Register
+            </a></Link>
           </p>
         </div>
       </div>
     </div>
+    </>
   );
 };
 
