@@ -6,7 +6,7 @@ import { Helmet } from 'react-helmet';
 import { AuthContext } from '../provider/AuthProvider';
 
 const Login = () => {
-  const { signIn } = useContext(AuthContext);
+  const { signIn, signInWithGoogle } = useContext(AuthContext); // ✅ Include Google login
   const location = useLocation();
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
@@ -21,11 +21,22 @@ const Login = () => {
     signIn(email, password)
       .then((result) => {
         const user = result.user;
-        console.log(user);
+        console.log("Login success:", user);
         navigate(location.state ? location.state : "/");
       })
       .catch((error) => {
         alert(`${error.code}: ${error.message}`);
+      });
+  };
+
+  const handleGoogleLogin = () => {
+    signInWithGoogle()
+      .then((result) => {
+        console.log("Google login success:", result.user);
+        navigate(location.state ? location.state : "/");
+      })
+      .catch((error) => {
+        alert(`Google Login Failed: ${error.message}`);
       });
   };
 
@@ -35,7 +46,7 @@ const Login = () => {
         <title>Login</title>
       </Helmet>
       <div className="min-h-screen grid grid-cols-1 md:grid-cols-2 bg-gray-100">
-        {/* Left: Image */}
+        {/* Left Image */}
         <div className="hidden md:block">
           <img
             src="https://i.postimg.cc/527VXJQf/Whats-App-Image-2025-05-07-at-21-24-54-1f5dc107.jpg"
@@ -44,18 +55,24 @@ const Login = () => {
           />
         </div>
 
-        {/* Right: Login Form */}
+        {/* Right Login Form */}
         <div className="flex items-center justify-center p-10 bg-white shadow-lg">
           <div className="w-full max-w-md">
             <h2 className="text-3xl font-bold text-center text-blue-600 mb-6">Welcome Back</h2>
 
             {/* Google & Facebook Buttons */}
             <div className="flex flex-col gap-4 mb-6">
-              <button className="flex items-center justify-center w-full border border-gray-300 rounded-lg py-2 hover:bg-gray-50 transition">
+              <button
+                onClick={handleGoogleLogin}
+                className="flex items-center justify-center w-full border border-gray-300 rounded-lg py-2 hover:bg-gray-50 transition"
+              >
                 <FcGoogle className="text-xl mr-2" />
                 Sign in with Google
               </button>
-              <button className="flex items-center justify-center w-full bg-blue-600 text-white rounded-lg py-2 hover:bg-blue-700 transition">
+
+              <button
+                className="flex items-center justify-center w-full bg-blue-600 text-white rounded-lg py-2 hover:bg-blue-700 transition"
+              >
                 <FaFacebookF className="text-xl mr-2" />
                 Sign in with Facebook
               </button>
@@ -84,7 +101,7 @@ const Login = () => {
                 />
               </div>
 
-              {/* 👁️ Password Field with Toggle */}
+              {/* Password Field */}
               <div className="relative">
                 <label className="block text-gray-700 font-medium mb-1">Password</label>
                 <input
