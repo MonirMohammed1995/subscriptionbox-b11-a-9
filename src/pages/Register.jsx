@@ -15,7 +15,7 @@ const Register = () => {
 
   const handleRegister = (e) => {
     e.preventDefault();
-    console.log(e.target)
+    // console.log(e.target)
     setError("");
 
     const form = e.target;
@@ -44,7 +44,7 @@ const Register = () => {
     //   })
     //   .catch(err => setError(err.message));
 
-    console.log({ name, email, photo, password });
+    // console.log({ name, email, photo, password });
     createUser(email,password)
     .then(result=>{
       const user=result.user;
@@ -69,7 +69,7 @@ const Register = () => {
 
   const handleGoogleLogin = () => {
     // TODO: Use Firebase Google Auth Provider
-    console.log("Google Login Triggered");
+    // console.log("Google Login Triggered");
   };
 
   return (

@@ -1,5 +1,3 @@
-# React + Vite
-
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
@@ -10,3 +8,56 @@ Currently, two official plugins are available:
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+# 📦 Subscription Box Service Platform
+
+A modern, user-friendly React application for managing a subscription box service. Built with Firebase Authentication, protected routes, and Tailwind CSS, it allows users to sign up, log in, and explore personalized content with seamless navigation.
+
+---
+
+## 🌐 Live Demo
+
+🔗 [Visit Live Site](https://your-live-url.com)
+
+> _Replace this link with your actual deployed app URL._
+
+---
+
+## 🎯 Purpose
+
+This project was built to provide users with an engaging experience for browsing, subscribing to, and managing custom subscription boxes. It focuses on authentication, routing, UI responsiveness, and user-centric functionality.
+
+---
+
+## ✨ Key Features
+
+- 🔐 **Firebase Authentication** (Sign Up, Login, Forgot Password)
+- 🌍 **React Router** for page navigation
+- 💅 **Tailwind CSS** for responsive UI
+- 🧠 **Protected Routes** to restrict unauthorized access
+- 💾 **Persistent Navbar & Footer**
+- 📧 **Password Reset with Gmail Redirection**
+- 🔥 **Google Sign-In Integration** (UI ready)
+
+---
+
+## 📦 Used NPM Packages
+
+| Package           | Purpose                                  |
+|-------------------|-------------------------------------------|
+| `react-router-dom`| SPA routing                               |
+| `firebase`        | Authentication & backend services         |
+| `react-icons`     | Icon support                              |
+| `react-helmet`    | Dynamic page titles                       |
+| `tailwindcss`     | Utility-first CSS framework               |
+| `vite` (optional) | Fast development tooling                  |
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the Repo
+
+```bash
+git clone https://github.com/your-username/subscription-box-platform.git
+cd subscription-box-platform
