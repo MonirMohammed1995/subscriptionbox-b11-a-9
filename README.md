@@ -59,5 +59,5 @@ This project was built to provide users with an engaging experience for browsing
 ### 1. Clone the Repo
 
 ```bash
-git clone https://github.com/your-username/subscription-box-platform.git
+git clone https://github.com/programming-hero-web-course1/b11a9-react-authentication-MonirMohammed1995.git
 cd subscription-box-platform
