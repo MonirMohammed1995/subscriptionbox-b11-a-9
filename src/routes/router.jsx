@@ -7,6 +7,7 @@ import Contact from "../pages/Contact";
 import HomeLayout from "../Layouts/HomeLayout";
 import AuthLayout from "../Layouts/AuthLayout";
 import Profile from "../pages/Profile";
+import PrivateRoute from "../provider/PrivateRoute";
 
 const router = createBrowserRouter([
   {
@@ -20,7 +21,9 @@ const router = createBrowserRouter([
       },
       {
         path:'/subscriptionDetails/:id',
-        element:<SubscriptionDetails></SubscriptionDetails>
+        element:<PrivateRoute>
+          <SubscriptionDetails></SubscriptionDetails>
+        </PrivateRoute>
       },
       {
         path:'/contacts',

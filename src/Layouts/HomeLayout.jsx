@@ -6,7 +6,7 @@ import SubscriptionPackages from '../components/SubscriptionPackages';
 
 const HomeLayout = () => {
     return (
-        <div>
+        <div  className='spinner-container'>
             <Slider></Slider>
             <Services></Services>
             <Subscriptions></Subscriptions>

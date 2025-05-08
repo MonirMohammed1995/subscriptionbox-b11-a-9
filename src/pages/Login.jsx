@@ -1,10 +1,33 @@
-import React from 'react';
+import React, { use } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { FaFacebookF } from 'react-icons/fa';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { Helmet } from 'react-helmet';
+import { AuthContext } from '../provider/AuthProvider';
 
 const Login = () => {
+  const{signIn}=use(AuthContext);
+  const location=useLocation();
+  console.log(location);
+  const navigate=useNavigate();
+  const handleLogin=(e)=>{
+    e.preventDefault();
+    const form =e.target;
+    const email=form.email.value;
+    const password=form.password.value;
+    console.log({email,password})
+    signIn(email,password)
+    .then(result=>{
+      const user=result.user;
+      console.log(user);
+      navigate(`${location.state? location.state:"/"}`)
+    })
+    .catch((error) => {
+      const errorCode = error.code;
+      const errorMessage = error.message;
+      alert(errorCode,errorMessage);
+    });
+  }
   return (
     <>
     <Helmet>
@@ -47,10 +70,11 @@ const Login = () => {
           </div>
 
           {/* Email/Password Form */}
-          <form className="space-y-5">
+          <form onSubmit={handleLogin} className="space-y-5">
             <div>
               <label className="block text-gray-700 font-medium mb-1">Email</label>
               <input
+                name="email"
                 type="email"
                 className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
                 placeholder="you@example.com"
@@ -60,6 +84,7 @@ const Login = () => {
             <div>
               <label className="block text-gray-700 font-medium mb-1">Password</label>
               <input
+                name="password"
                 type="password"
                 className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
                 placeholder="••••••••"
@@ -87,9 +112,9 @@ const Login = () => {
 
           <p className="mt-6 text-sm text-center text-gray-600">
             Don’t have an account?{" "}
-            <Link to='/auth/register'><a href="#" className="text-neutral hover:underline font-medium">
+            <Link to='/auth/register' className="text-neutral hover:underline font-medium">
               Register
-            </a></Link>
+            </Link>
           </p>
         </div>
       </div>
