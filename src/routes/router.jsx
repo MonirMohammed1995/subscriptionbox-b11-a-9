@@ -8,6 +8,8 @@ import HomeLayout from "../Layouts/HomeLayout";
 import AuthLayout from "../Layouts/AuthLayout";
 import Profile from "../pages/Profile";
 import PrivateRoute from "../provider/PrivateRoute";
+import NotFound from "../pages/NotFound";
+import ForgotPassword from "../pages/ForgotPassword";
 
 const router = createBrowserRouter([
   {
@@ -29,6 +31,10 @@ const router = createBrowserRouter([
         path:'/contacts',
         element:<Contact></Contact>
       },
+      {
+        path:'/forgotPassword',
+        element:<ForgotPassword></ForgotPassword>
+      },
     ]
   },
   {
@@ -47,11 +53,12 @@ const router = createBrowserRouter([
         path:'/auth/profile',
         element:<Profile></Profile>
       },
+      
     ]
   },
   {
     path: "/*",
-    element: <h1>Error 404</h1>,
+    element: <NotFound></NotFound>,
   },
 ]);
 

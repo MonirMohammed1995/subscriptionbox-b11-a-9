@@ -3,7 +3,7 @@ import React from 'react';
 const ForgotPassword = () => {
     return (
         <div>
-            <h1>Forgot Page</h1>
+            <h1>Forget Page</h1>
         </div>
     );
 };

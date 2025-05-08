@@ -1,14 +1,16 @@
 import React, { use, useState } from "react";
 import { FaFacebookF, FaGoogle } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../provider/AuthProvider";
 import { Helmet } from "react-helmet";
 
 const Register = () => {
 
-  const {createUser, setUser}=use(AuthContext)
+  const {createUser, setUser, updateUser}=use(AuthContext)
 
   const [error, setError] = useState("");
+
+  const navigate=useNavigate();
 
 
   const handleRegister = (e) => {
@@ -19,7 +21,7 @@ const Register = () => {
     const form = e.target;
     const name = form.name.value;
     const email = form.email.value;
-    const photoURL = form.photoURL.value;
+    const photo = form.photo.value;
     const password = form.password.value;
 
     // Password validation
@@ -42,12 +44,19 @@ const Register = () => {
     //   })
     //   .catch(err => setError(err.message));
 
-    console.log({ name, email, photoURL, password });
+    console.log({ name, email, photo, password });
     createUser(email,password)
     .then(result=>{
       const user=result.user;
       // console.log(user);
-      setUser(user);
+      updateUser({displayName:name,photoURL:photo}).then(()=>{
+        setUser({...user, displayName:name,photoURL:photo});
+        navigate("/");
+      })
+      .catch((error)=>{
+        console.log(error);
+        setUser(user);
+      })
     })
     .catch((error) => {
       const errorCode = error.code;
@@ -109,7 +118,7 @@ const Register = () => {
           />
           <input
             type="text"
-            name="photoURL"
+            name="photo"
             placeholder="Photo URL"
             className="w-full border border-gray-300 p-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
